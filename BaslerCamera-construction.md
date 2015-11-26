@@ -41,3 +41,5 @@ There is an alternative, suggested blindly by Basler with not much information p
 And the exception is the same.
 
 Besides that, as the cython IPylonDevice generation seems to work better (not returning a NULL pointer) than the pure C, the issue may come from before the CBaslerCamera object generation. Furthermore, the use of pure C to call _'CTlFactory.EnumerateDevices(DeviceInfoList)'_ returns correctly the number of elements (_2_) but the vector is not iterable (_empty()_ return true).
+
+I thought it was the _'dynamic_cast<>'_ but neither. The _'CTlFactory.CreateDevice(CBaslerGigEDeviceInfo)'_ returns a NULL pointer. The wrapper to this _'CBaslerGigEDeviceInfo'_, a cython object called _'__CBaslerGigEDeviceInfo'_ that has a reference to the SDK object can answer the information about the IP, MAC, etcetera. But may doesn't work to create device.
