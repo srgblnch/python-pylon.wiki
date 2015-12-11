@@ -1,6 +1,6 @@
 ## Issue building the BaslerCamera object
 
-![Factory Class Diagram](https://raw.githubusercontent.com/srgblnch/python-pylon/master/doc/FactoryClassDiagram.png)
+![Factory Class Diagram](https://raw.githubusercontent.com/srgblnch/python-pylon/firstApproach/doc/FactoryClassDiagram.png)
 
 The previous image show how this module access the factory. For the records the object '_[Factory](https://github.com/srgblnch/python-pylon/blob/master/pylon/Factory.pyx)_' on the top-left side is a pure python implementation to give the user a unique interface to build things in the module.
 
