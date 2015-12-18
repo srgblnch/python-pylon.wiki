@@ -29,9 +29,9 @@ This produces the _famous_ exception (using pylon 4.0.0.62):
 Lets try another way, first build the **CBaslerGigECamera** object using the factory and later use a getter to have the **IPylonDevice**:
 
 ```C
-void BuildCBaslerGigECameraUsingConstructor(CTlFactory* _TlFactory, CDeviceInfo devInfo, IPylonDevice *pCamera, CBaslerGigECamera *mCamera)
-  mCamera = new CBaslerGigECamera(_TlFactory->CreateDevice(devInfo));
-  pCamera = mCamera->GetDevice();
+void BuildCBaslerGigECameraUsingConstructor(CTlFactory* _TlFactory, CDeviceInfo devInfo, IPylonDevice **pCamera, CBaslerGigECamera **mCamera)
+  *mCamera = new CBaslerGigECamera(_TlFactory->CreateDevice(devInfo));
+  *pCamera = (*mCamera)->GetDevice();
 }
 ```
 
